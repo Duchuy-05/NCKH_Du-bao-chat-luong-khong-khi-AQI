@@ -74,8 +74,8 @@ export const Forecast: React.FC = () => {
 
         <div className="mt-4 rounded-2xl border border-sky-200 bg-sky-50 p-3 text-xs leading-relaxed text-sky-950 dark:border-sky-900/70 dark:bg-sky-950/30 dark:text-sky-200">
           {lang === 'vi'
-            ? 'Đây là giá trị dự báo AQI cho tọa độ đại diện của thành phố, không phải phép đo trực tiếp tại trạm quan trắc.'
-            : 'These are AQI forecasts for representative city coordinates, not direct measurements from monitoring stations.'}
+            ? '* Đây là giá trị dự báo AQI cho tọa độ đại diện của thành phố, không phải phép đo trực tiếp tại trạm quan trắc.'
+            : '* These are AQI forecasts for representative city coordinates, not direct measurements from monitoring stations.'}
         </div>
 
         {/* Error / 503 Warning Banner */}

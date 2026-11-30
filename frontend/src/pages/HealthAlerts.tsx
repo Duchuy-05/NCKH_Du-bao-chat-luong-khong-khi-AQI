@@ -66,11 +66,6 @@ export const HealthAlerts: React.FC = () => {
             <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white sm:text-3xl">
               {lang === 'vi' ? 'Khuyến cáo sức khỏe theo thành phố' : 'City-level health advice'}
             </h1>
-            <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-              {lang === 'vi'
-                ? 'Khuyến cáo tổng quan được điều chỉnh theo AQI dự báo SVR của thành phố đã chọn. Các nội dung theo nhóm đối tượng bên dưới lấy từ cơ sở dữ liệu và có nguồn tham khảo.'
-                : 'The summary advice follows the selected city’s SVR AQI forecast. Target-group guidance below comes from the database and includes references.'}
-            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
@@ -132,8 +127,8 @@ export const HealthAlerts: React.FC = () => {
             </div>
             <p className="mt-3 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
               {lang === 'vi'
-                ? 'Đây là khuyến cáo theo dự báo mô hình cho tọa độ đại diện của thành phố, không phải chỉ số đo trực tiếp tại trạm.'
-                : 'This advice uses a model forecast for a representative city coordinate, not a direct monitoring-station reading.'}
+                ? '* Đây là khuyến cáo theo dự báo mô hình cho tọa độ đại diện của thành phố, không phải chỉ số đo trực tiếp tại trạm.'
+                : '* This advice uses a model forecast for a representative city coordinate, not a direct monitoring-station reading.'}
             </p>
           </section>
         ) : (

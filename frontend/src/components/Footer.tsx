@@ -52,8 +52,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms, onOpenPrivacy }) =>
               </h2>
               <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
                 {lang === 'vi'
-                  ? 'Open-Meteo/CAMS tại tọa độ đại diện của năm thành phố. AQI hiện tại tính từ nồng độ chất ô nhiễm; khi chưa đủ dữ liệu trọn ngày, AQI hôm nay được hiển thị dưới dạng dự báo SVR. Đây không phải số đo từ trạm.'
-                  : 'Open-Meteo/CAMS data at representative coordinates for five cities. Current AQI is calculated from pollutant concentrations; until a full day of data is available, today’s value is shown as an SVR forecast. These are not station measurements.'}
+                  ? '*Open-Meteo/CAMS tại tọa độ đại diện của năm thành phố. AQI hiện tại tính từ nồng độ chất ô nhiễm; khi chưa đủ dữ liệu trọn ngày, AQI hôm nay được hiển thị dưới dạng dự báo SVR. Đây không phải số đo từ trạm.'
+                  : '*Open-Meteo/CAMS data at representative coordinates for five cities. Current AQI is calculated from pollutant concentrations; until a full day of data is available, today’s value is shown as an SVR forecast. These are not station measurements.'}
               </p>
               <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-semibold text-sky-700 dark:text-sky-400">
                 <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noreferrer" className="hover:underline">
@@ -62,29 +62,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms, onOpenPrivacy }) =>
                 <a href="https://atmosphere.copernicus.eu/" target="_blank" rel="noreferrer" className="hover:underline">
                   CAMS
                 </a>
-              </div>
-            </div>
-            <div className="border-t border-slate-200 pt-4 dark:border-slate-800/60">
-              <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">
-                {lang === 'vi' ? 'AQI ngày và AQI giờ' : 'Daily and hourly AQI'}
-              </h2>
-              <div className="space-y-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                <p>
-                  <strong className="text-slate-700 dark:text-slate-200">
-                    {lang === 'vi' ? 'AQI ngày:' : 'Daily AQI:'}
-                  </strong>{' '}
-                  {lang === 'vi'
-                    ? 'được tính theo VN_AQI từ dữ liệu đủ 24 giờ; vì vậy trong ngày, AQI hôm nay được hiển thị dưới dạng dự báo SVR.'
-                    : 'calculated under VN_AQI from a complete 24-hour dataset; during the day, today’s value is shown as an SVR forecast.'}
-                </p>
-                <p>
-                  <strong className="text-slate-700 dark:text-slate-200">
-                    {lang === 'vi' ? 'AQI giờ:' : 'Hourly AQI:'}
-                  </strong>{' '}
-                  {lang === 'vi'
-                    ? 'thể hiện biến động theo từng giờ từ nồng độ chất ô nhiễm; PM2.5 và PM10 dùng NowCast từ các giờ gần nhất.'
-                    : 'shows hour-by-hour changes from pollutant concentrations; PM2.5 and PM10 use a NowCast based on recent hours.'}
-                </p>
               </div>
             </div>
             <div className="flex flex-wrap gap-4 text-xs">
@@ -100,7 +77,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms, onOpenPrivacy }) =>
 
         <div className="flex flex-col items-center justify-between gap-3 pt-6 text-center text-[11px] text-slate-500 sm:flex-row sm:text-left">
           <p>{t('footer.rights')}</p>
-          <span>{lang === 'vi' ? 'Dự báo cần được xem cùng thông tin từ cơ quan chức năng.' : 'Forecasts should be considered alongside official public information.'}</span>
+
         </div>
       </div>
     </footer>

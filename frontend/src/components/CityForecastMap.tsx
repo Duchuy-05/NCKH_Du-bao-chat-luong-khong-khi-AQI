@@ -312,11 +312,6 @@ export const CityForecastMap: React.FC<CityForecastMapProps> = ({
         </button>
       </div>
 
-      <p className="absolute bottom-3 left-3 right-3 z-20 rounded-xl border border-slate-200 bg-white/95 px-3 py-2 text-center text-[10px] leading-relaxed text-slate-600 shadow-sm dark:border-slate-700 dark:bg-slate-950/95 dark:text-slate-300">
-        {lang === 'vi'
-          ? 'Mỗi điểm hiển thị AQI hiện tại ước tính từ Open-Meteo tại tọa độ đại diện, không phải số đo trạm quan trắc.'
-          : 'Each marker shows current AQI estimated from Open-Meteo at a representative city coordinate, not a monitoring-station reading.'}
-      </p>
     </div>
   );
 };

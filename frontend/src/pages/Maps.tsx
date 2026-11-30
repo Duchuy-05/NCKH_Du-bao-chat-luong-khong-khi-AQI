@@ -55,11 +55,7 @@ export const Maps: React.FC = () => {
             <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white sm:text-3xl">
               {lang === 'vi' ? 'Bản đồ dự báo AQI theo thành phố' : 'City-level AQI forecast map'}
             </h1>
-            <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-              {lang === 'vi'
-                ? 'Bản đồ hiển thị AQI hiện tại tính từ Open-Meteo; dòng ngày mai và lịch các ngày tới lấy từ dự báo SVR.'
-                : 'The map shows current AQI calculated from Open-Meteo; tomorrow and upcoming daily values come from the SVR forecast.'}
-            </p>
+
           </div>
           <button
             type="button"
@@ -200,12 +196,12 @@ export const Maps: React.FC = () => {
                   {selectedUpcomingForecast.length ? (
                     <div className="divide-y divide-slate-100 dark:divide-slate-800">
                       {selectedUpcomingForecast.map((point) => (
-                      <div key={point.date} className="flex items-center justify-between py-2 text-xs">
-                        <span className="text-slate-600 dark:text-slate-300">
-                          {formatWeekday(point.date, lang)} · {point.date}
-                        </span>
-                        <span className="font-black text-slate-900 dark:text-white">AQI {Math.round(point.aqi)}</span>
-                      </div>
+                        <div key={point.date} className="flex items-center justify-between py-2 text-xs">
+                          <span className="text-slate-600 dark:text-slate-300">
+                            {formatWeekday(point.date, lang)} · {point.date}
+                          </span>
+                          <span className="font-black text-slate-900 dark:text-white">AQI {Math.round(point.aqi)}</span>
+                        </div>
                       ))}
                     </div>
                   ) : (
