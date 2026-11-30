@@ -26,8 +26,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms, onOpenPrivacy }) =>
         <div className="grid gap-10 border-b border-slate-200 pb-10 dark:border-slate-800/60 md:grid-cols-3">
           <div className="space-y-4">
             <button type="button" onClick={() => navigate('/')} className="flex items-center gap-2.5 text-left">
-              <img src={logoImg} alt="AirVision VN" className="h-9 w-9 rounded-xl shadow-md" />
-              <span className="text-xl font-black tracking-tight text-slate-900 dark:text-white">AirVision <span className="rounded-md bg-orange-500 px-1.5 py-0.5 text-xs text-white">VN</span></span>
+              <img src={logoImg} alt="Air Vn" className="h-9 w-9 rounded-xl shadow-md" />
+              <span className="text-xl font-black tracking-tight text-slate-900 dark:text-white">Air <span className="rounded-md bg-orange-500 px-1.5 py-0.5 text-xs text-white">Vn</span></span>
             </button>
             <p className="max-w-sm text-xs leading-relaxed text-slate-500 dark:text-slate-400">{t('footer.about')}</p>
           </div>

@@ -30,7 +30,7 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
               </div>
               <div>
                 <h3 className="text-lg font-black tracking-tight">{t('footer.privacy')}</h3>
-                <p className="text-xs text-slate-500">AirVision VN</p>
+                <p className="text-xs text-slate-500">Air Vn</p>
               </div>
             </div>
             <button

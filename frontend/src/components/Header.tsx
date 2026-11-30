@@ -54,7 +54,7 @@ export const Header: React.FC = () => {
         >
           <img
             src={logoImg}
-            alt="Air VN"
+            alt="Air Vn"
             className="w-10 h-10 rounded-xl bg-gradient-to-tr from-orange-500 to-sky-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform shrink-0"
           />
           <div>

@@ -17,11 +17,11 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.forecast': 'Dự báo AQI',
     'nav.alerts': 'Khuyến cáo sức khỏe',
     'nav.about': 'Về chúng tôi',
-    'footer.about': 'AirVision VN dự báo VN_AQI theo thành phố bằng mô hình SVR từ dữ liệu Open-Meteo đã xử lý.',
+    'footer.about': 'Air Vn dự báo VN_AQI theo thành phố bằng mô hình SVR từ dữ liệu Open-Meteo đã xử lý.',
     'footer.quick_links': 'Liên kết',
     'footer.terms': 'Điều khoản sử dụng',
     'footer.privacy': 'Thông tin quyền riêng tư',
-    'footer.rights': 'AirVision VN · Dự báo chất lượng không khí theo thành phố.',
+    'footer.rights': 'Air Vn · Dự báo chất lượng không khí theo thành phố.',
   },
   en: {
     'nav.home': 'Home',
@@ -29,11 +29,11 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.forecast': 'AQI forecast',
     'nav.alerts': 'Health advice',
     'nav.about': 'About us',
-    'footer.about': 'AirVision VN provides city-level VN_AQI forecasts with SVR models trained on processed Open-Meteo data.',
+    'footer.about': 'Air Vn provides city-level VN_AQI forecasts with SVR models trained on processed Open-Meteo data.',
     'footer.quick_links': 'Links',
     'footer.terms': 'Terms of use',
     'footer.privacy': 'Privacy information',
-    'footer.rights': 'AirVision VN · City-level air-quality forecasts.',
+    'footer.rights': 'Air Vn · City-level air-quality forecasts.',
   },
 };
 

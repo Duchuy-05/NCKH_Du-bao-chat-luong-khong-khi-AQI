@@ -30,7 +30,7 @@ export const TermsModal: React.FC<TermsModalProps> = ({ isOpen, onClose }) => {
               </div>
               <div>
                 <h3 className="text-lg font-black tracking-tight">{t('footer.terms')}</h3>
-                <p className="text-xs text-slate-500">AirVision VN • Cập nhật lần cuối: 2026</p>
+                <p className="text-xs text-slate-500">Air Vn • Cập nhật lần cuối: 2026</p>
               </div>
             </div>
             <button
@@ -46,8 +46,8 @@ export const TermsModal: React.FC<TermsModalProps> = ({ isOpen, onClose }) => {
             <h4 className="font-bold text-slate-900 dark:text-white text-sm">1. Mục đích và Phạm vi Dịch vụ</h4>
             <p>
               {lang === 'vi'
-                ? 'AirVision VN hiển thị dự báo VN_AQI theo thành phố bằng mô hình SVR và khuyến cáo sức khỏe. Ứng dụng hiện không cung cấp số đo AQI thời gian thực hoặc dữ liệu trực tiếp từ trạm quan trắc.'
-                : 'AirVision VN displays city-level VN_AQI forecasts from SVR models and health advice. It does not currently provide real-time AQI readings or direct monitoring-station data.'}
+                ? 'Air Vn hiển thị dự báo VN_AQI theo thành phố bằng mô hình SVR và khuyến cáo sức khỏe. Ứng dụng hiện không cung cấp số đo AQI thời gian thực hoặc dữ liệu trực tiếp từ trạm quan trắc.'
+                : 'Air Vn displays city-level VN_AQI forecasts from SVR models and health advice. It does not currently provide real-time AQI readings or direct monitoring-station data.'}
             </p>
 
             <h4 className="font-bold text-slate-900 dark:text-white text-sm">2. Nguồn dữ liệu & Độ chính xác</h4>
@@ -59,7 +59,7 @@ export const TermsModal: React.FC<TermsModalProps> = ({ isOpen, onClose }) => {
 
             <h4 className="font-bold text-slate-900 dark:text-white text-sm">3. Quyền sở hữu trí tuệ</h4>
             <p>
-              Mọi biểu đồ, thuật toán tính toán VN_AQI theo Quyết định 1459/QĐ-TCMT và giao diện hiển thị thuộc quyền sở hữu của AirVision VN. Người dùng có quyền xem, chia sẻ dữ liệu phi thương mại có dẫn nguồn.
+              Mọi biểu đồ, thuật toán tính toán VN_AQI theo Quyết định 1459/QĐ-TCMT và giao diện hiển thị thuộc quyền sở hữu của Air Vn. Người dùng có quyền xem, chia sẻ dữ liệu phi thương mại có dẫn nguồn.
             </p>
 
             <h4 className="font-bold text-slate-900 dark:text-white text-sm">4. Giới hạn trách nhiệm</h4>

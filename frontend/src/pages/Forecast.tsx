@@ -54,11 +54,6 @@ export const Forecast: React.FC = () => {
                   : 'AI Air Quality Forecast (AQI)'}
               </h1>
             </div>
-            <p className="text-xs text-slate-500 mt-1">
-              {lang === 'vi'
-                ? 'Mô hình SVR sử dụng dữ liệu lịch sử Open-Meteo đã xử lý và lưu trong PostgreSQL.'
-                : 'SVR models use processed historical Open-Meteo data stored in PostgreSQL.'}
-            </p>
           </div>
 
           <div className="flex items-center gap-2 bg-white dark:surface-card border border-slate-200 surface-border p-1.5 rounded-2xl shadow-sm self-start sm:self-auto cursor-pointer">

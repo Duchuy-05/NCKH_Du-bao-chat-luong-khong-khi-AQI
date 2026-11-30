@@ -98,7 +98,7 @@ def _require_hourly_frame(df: pd.DataFrame) -> pd.DataFrame:
 
 def _nowcast_series(series: pd.Series) -> pd.Series:
     """VN_AQI Nowcast for PM, using the latest 12 hourly values at each hour."""
-    values = pd.to_numeric(series, errors="coerce").astype("float64").to_numpy()
+    values = pd.to_numeric(series, errors="coerce").astype("float64").to_numpy(copy=True)
     values[values < 0] = np.nan
     result = np.full(len(values), np.nan, dtype=float)
 

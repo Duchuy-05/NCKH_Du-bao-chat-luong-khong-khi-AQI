@@ -45,15 +45,15 @@ export const AboutUs: React.FC = () => {
       <FadeIn direction="up">
         <section className="mx-auto max-w-3xl space-y-4 pt-4 text-center">
           <div className="mx-auto inline-flex items-center gap-2 rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky-700 dark:bg-sky-950/50 dark:text-sky-300">
-            <Wind className="h-4 w-4" /> AirVision VN
+            <Wind className="h-4 w-4" /> Air Vn
           </div>
           <h1 className="text-3xl font-black tracking-tight text-slate-900 dark:text-white sm:text-4xl">
             {lang === 'vi' ? 'Về chúng tôi' : 'About us'}
           </h1>
           <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
             {lang === 'vi'
-              ? 'AirVision VN là dự án dự báo chỉ số chất lượng không khí VN_AQI bằng mô hình SVR, giúp người dùng tham khảo xu hướng chất lượng không khí tại một số thành phố lớn.'
-              : 'AirVision VN is a project that forecasts VN_AQI with SVR models, helping users explore air-quality trends in selected major cities.'}
+              ? 'Air Vn là dự án dự báo chỉ số chất lượng không khí VN_AQI bằng mô hình SVR, giúp người dùng tham khảo xu hướng chất lượng không khí tại một số thành phố lớn.'
+              : 'Air Vn is a project that forecasts VN_AQI with SVR models, helping users explore air-quality trends in selected major cities.'}
           </p>
         </section>
 
@@ -106,7 +106,7 @@ export const AboutUs: React.FC = () => {
             <div className="flex items-center gap-2">
               <Wind className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
               <h2 className="text-base font-black text-slate-900 dark:text-white">
-                {lang === 'vi' ? 'Khám phá AirVision VN' : 'Explore AirVision VN'}
+                {lang === 'vi' ? 'Khám phá Air Vn' : 'Explore Air Vn'}
               </h2>
             </div>
             <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">

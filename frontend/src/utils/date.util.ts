@@ -1,5 +1,5 @@
 /**
- * Format datetime utilities for AirVision VN
+ * Format datetime utilities for Air Vn
  * e.g., 2024-01-15T10:30 -> 10:30 - 15/01/2024
  */
 
