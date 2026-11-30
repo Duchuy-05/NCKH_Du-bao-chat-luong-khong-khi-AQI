@@ -52,8 +52,8 @@ export const AboutUs: React.FC = () => {
           </h1>
           <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
             {lang === 'vi'
-              ? 'Air Vn là dự án dự báo chỉ số chất lượng không khí VN_AQI bằng mô hình SVR, giúp người dùng tham khảo xu hướng chất lượng không khí tại một số thành phố lớn.'
-              : 'Air Vn is a project that forecasts VN_AQI with SVR models, helping users explore air-quality trends in selected major cities.'}
+              ? 'Air Vn là dự án dự báo chỉ số chất lượng không khí VN_AQI bằng mô hình học máy Support Vector Regression, giúp người dùng tham khảo xu hướng chất lượng không khí tại một số thành phố lớn.'
+              : 'Air Vn is a project that forecasts VN_AQI with Support Vector Regression machine models, helping users explore air-quality trends in selected major cities.'}
           </p>
         </section>
 

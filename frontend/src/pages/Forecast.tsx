@@ -5,9 +5,9 @@ import { getAQICategory } from '../utils/aqi.util';
 import { AQIBadge } from '../components/AQIBadge';
 import { FadeIn } from '../components/FadeIn';
 import { useAirQualityForecast } from '../hooks/useAirQualityForecast';
-import { CITIES, getCityName } from '../data/cities';
+import { CITIES } from '../data/cities';
+import { CitySelector } from '../components/CitySelector';
 import {
-  MapPin,
   Clock,
   AlertTriangle,
   RefreshCw,
@@ -56,20 +56,10 @@ export const Forecast: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 bg-white dark:surface-card border border-slate-200 surface-border p-1.5 rounded-2xl shadow-sm self-start sm:self-auto cursor-pointer">
-            <MapPin className="w-4 h-4 text-orange-500 ml-2" />
-            <select
-              value={selectedCity}
-              onChange={(e) => setSearchParams({ city: e.target.value }, { replace: true })}
-              className="bg-transparent text-xs font-bold text-slate-900 dark:text-white focus:outline-none pr-3 cursor-pointer"
-            >
-              {CITIES.map((city) => (
-                <option key={city.code} value={city.code} className="dark:bg-[var(--bg-card-header)]">
-                  {getCityName(city, lang)}
-                </option>
-              ))}
-            </select>
-          </div>
+          <CitySelector
+            value={selectedCity}
+            onChange={(city) => setSearchParams({ city }, { replace: true })}
+          />
         </div>
 
         <div className="mt-4 rounded-2xl border border-sky-200 bg-sky-50 p-3 text-xs leading-relaxed text-sky-950 dark:border-sky-900/70 dark:bg-sky-950/30 dark:text-sky-200">

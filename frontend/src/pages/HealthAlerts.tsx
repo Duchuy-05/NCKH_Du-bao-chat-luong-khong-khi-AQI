@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { AlertTriangle, ExternalLink, MapPin, RefreshCw, ShieldCheck } from 'lucide-react';
+import { AlertTriangle, ExternalLink, RefreshCw, ShieldCheck } from 'lucide-react';
 import { AQIBadge } from '../components/AQIBadge';
 import { FadeIn } from '../components/FadeIn';
+import { CitySelector } from '../components/CitySelector';
 import { useLanguage } from '../context/LanguageContext';
 import { CITIES, type CityCode, getCityName } from '../data/cities';
 import { useAirQualityForecast } from '../hooks/useAirQualityForecast';
@@ -20,7 +21,6 @@ export const HealthAlerts: React.FC = () => {
   const [selectedCity, setSelectedCity] = useState<CityCode>('hanoi');
   const {
     allTopics,
-    rotatesAt,
     isLoading: adviceLoading,
     error: adviceError,
     refetch: refetchAdvice,
@@ -69,22 +69,10 @@ export const HealthAlerts: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-            <label className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-3 py-2.5 shadow-sm dark:border-slate-700 dark:surface-card">
-              <MapPin className="h-4 w-4 shrink-0 text-orange-500" />
-              <span className="sr-only">{lang === 'vi' ? 'Chọn thành phố' : 'Choose a city'}</span>
-              <select
-                aria-label={lang === 'vi' ? 'Chọn thành phố' : 'Choose a city'}
-                value={selectedCity}
-                onChange={(event) => setSelectedCity(event.target.value as CityCode)}
-                className="max-w-40 cursor-pointer bg-transparent text-xs font-bold text-slate-900 focus:outline-none dark:text-white"
-              >
-                {CITIES.map((city) => (
-                  <option key={city.code} value={city.code} className="bg-white text-slate-900">
-                    {getCityName(city, lang)}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <CitySelector
+              value={selectedCity}
+              onChange={(city) => setSelectedCity(city as CityCode)}
+            />
             <button
               type="button"
               onClick={refreshAll}
@@ -149,13 +137,6 @@ export const HealthAlerts: React.FC = () => {
               <p className="mt-1">{adviceError}</p>
             </div>
           </div>
-        )}
-
-        {rotatesAt && (
-          <p className="mt-4 text-[11px] text-slate-500">
-            {lang === 'vi' ? 'Nội dung theo nhóm được xoay theo lịch, lần tiếp theo: ' : 'Target-group advice rotates on a schedule; next update: '}
-            {new Date(rotatesAt).toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US', { timeZone: 'Asia/Ho_Chi_Minh' })}
-          </p>
         )}
 
         <div className="mt-8">

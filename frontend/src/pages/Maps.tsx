@@ -70,8 +70,8 @@ export const Maps: React.FC = () => {
 
         <div className="mt-4 rounded-2xl border border-sky-200 bg-sky-50 p-4 text-xs leading-relaxed text-sky-950 dark:border-sky-900/70 dark:bg-sky-950/30 dark:text-sky-200">
           {lang === 'vi'
-            ? 'Các điểm trên bản đồ là tọa độ đại diện dùng để lấy dữ liệu Open-Meteo, không phải vị trí trạm quan trắc. Màu và số trên điểm là VN_AQI hiện tại tính từ nồng độ chất ô nhiễm Open-Meteo/CAMS.'
-            : 'Markers use representative coordinates for Open-Meteo, not monitoring-station locations. Marker colors and values show current VN_AQI calculated from Open-Meteo/CAMS pollutant concentrations.'}
+            ? '*Các điểm trên bản đồ là tọa độ đại diện dùng để lấy dữ liệu Open-Meteo, không phải vị trí trạm quan trắc. Màu và số trên điểm là VN_AQI hiện tại tính từ nồng độ chất ô nhiễm Open-Meteo/CAMS.'
+            : '*Markers use representative coordinates for Open-Meteo, not monitoring-station locations. Marker colors and values show current VN_AQI calculated from Open-Meteo/CAMS pollutant concentrations.'}
         </div>
 
         <div className="mt-6 grid items-start gap-6 lg:grid-cols-12">
