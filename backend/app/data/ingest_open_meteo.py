@@ -336,7 +336,11 @@ def ingest_city(
 ) -> dict[str, int]:
     """Fetch, process, and store one city's data, optionally capped at local time."""
     print(f"[{city_code}] Bắt đầu lấy dữ liệu từ {start} đến {end}...")
-    raw = fetch_city_hourly(city_code, start, end)
+    # Daily VN_AQI needs 00:00 of the following local day as its final hour.
+    local_today = datetime.now(ZoneInfo(TIMEZONE)).date()
+    fetch_end = min(end + timedelta(days=1), local_today)
+    raw = fetch_city_hourly(city_code, start, fetch_end)
+    raw = raw.loc[raw.index <= pd.Timestamp(end + timedelta(days=1))]
     if cutoff is not None:
         cutoff_ts = pd.Timestamp(cutoff)
         if cutoff_ts.tzinfo is not None:
@@ -348,7 +352,11 @@ def ingest_city(
     # A daily VN_AQI value represents a complete calendar day. Keep today's
     # hourly observations for hourly use, but do not persist a partial daily AQI.
     local_today = datetime.now(ZoneInfo(TIMEZONE)).date()
-    daily = daily.loc[daily.index.date < local_today]
+    daily = daily.loc[
+        (daily.index.date >= start)
+        & (daily.index.date <= end)
+        & (daily.index.date < local_today)
+    ]
     store_city_data(city_code, hourly, daily)
     result = {"hourly": len(hourly), "daily": len(daily)}
     print(f"[{city_code}] Đã upsert {result['hourly']} bản ghi giờ và {result['daily']} bản ghi ngày.")
@@ -358,7 +366,7 @@ def ingest_city(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Nạp Open-Meteo hourly data cho 5 thành phố vào PostgreSQL.")
     parser.add_argument("--start-date", type=date.fromisoformat, default=date(2022, 10, 1))
-    parser.add_argument("--end-date", type=date.fromisoformat, default=date.today() - timedelta(days=1))
+    parser.add_argument("--end-date", type=date.fromisoformat, default=datetime.now(ZoneInfo(TIMEZONE)).date() - timedelta(days=1))
     parser.add_argument("--city", choices=tuple(CITIES), action="append", help="Lặp lại để chọn nhiều thành phố; mặc định là cả 5.")
     args = parser.parse_args()
     if args.end_date < args.start_date:
