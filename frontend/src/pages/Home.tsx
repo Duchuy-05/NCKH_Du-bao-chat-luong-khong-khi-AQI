@@ -44,7 +44,7 @@ export const Home: React.FC = () => {
               <h1 className="home-hero-title">
                 <span className="home-hero-eyebrow block">{lang === 'vi' ? 'Chất lượng' : 'Quality of'}</span>
                 <span className="home-hero-display block">{lang === 'vi' ? 'Không khí' : 'The air'}</span>
-                <span className="home-hero-caption block">{lang === 'vi' ? 'các thành phố lớn ở Việt Nam' : 'in Vietnam’s major cities'}</span>
+                <span className="home-hero-caption block">{lang === 'vi' ? 'các thành phố lớn ở Việt Nam' : 'in Vietnam’s Major Cities'}</span>
               </h1>
             </div>
             <HeroCityAQI results={results} lang={lang} isLoading={isLoading} tomorrowDate={tomorrowDate} />
@@ -60,22 +60,22 @@ export const Home: React.FC = () => {
 
             </div>
             <div className="flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              onClick={() => void refetch()}
-              disabled={isLoading}
-              className="inline-flex shrink-0 self-start items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-800 transition hover:border-orange-400 hover:bg-orange-50 hover:text-orange-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500 active:scale-[0.98] disabled:cursor-wait disabled:opacity-60 dark:border-neutral-700 dark:bg-neutral-900 dark:text-orange-50 dark:hover:border-orange-400 dark:hover:bg-neutral-800 dark:hover:text-orange-300"
-            >
-              <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
-              {lang === 'vi' ? 'Tải lại dữ liệu' : 'Refresh data'}
-            </button>
-            <Link
-              to="/maps"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 hover:text-orange-700 dark:text-orange-400"
-            >
-              <Map className="h-4 w-4" />
-              {lang === 'vi' ? 'Xem sơ đồ thành phố' : 'View city map'}
-            </Link>
+              <button
+                type="button"
+                onClick={() => void refetch()}
+                disabled={isLoading}
+                className="inline-flex shrink-0 self-start items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-800 transition hover:border-orange-400 hover:bg-orange-50 hover:text-orange-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500 active:scale-[0.98] disabled:cursor-wait disabled:opacity-60 dark:border-neutral-700 dark:bg-neutral-900 dark:text-orange-50 dark:hover:border-orange-400 dark:hover:bg-neutral-800 dark:hover:text-orange-300"
+              >
+                <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
+                {lang === 'vi' ? 'Tải lại dữ liệu' : 'Refresh data'}
+              </button>
+              <Link
+                to="/maps"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 hover:text-orange-700 dark:text-orange-400"
+              >
+                <Map className="h-4 w-4" />
+                {lang === 'vi' ? 'Xem sơ đồ thành phố' : 'View city map'}
+              </Link>
             </div>
           </div>
 
