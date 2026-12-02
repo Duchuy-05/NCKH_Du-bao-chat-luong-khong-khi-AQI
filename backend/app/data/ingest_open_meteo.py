@@ -24,7 +24,7 @@ from app.data.aqi import compute_aqi_daily, compute_aqi_hourly
 from app.data.loaders.db_loader import get_engine
 from app.data.quality import clean_dataset
 
-
+# cấu hình cách gọi api key
 AIR_QUALITY_URL = "https://air-quality-api.open-meteo.com/v1/air-quality"
 WEATHER_URL = "https://archive-api.open-meteo.com/v1/archive"
 WEATHER_FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
