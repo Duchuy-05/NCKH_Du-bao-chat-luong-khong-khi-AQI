@@ -28,6 +28,7 @@ from app.data.quality import clean_dataset
 AIR_QUALITY_URL = "https://air-quality-api.open-meteo.com/v1/air-quality"
 WEATHER_URL = "https://archive-api.open-meteo.com/v1/archive"
 WEATHER_FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
+#biến thu thập đầu vào của khí hậu và nồng độ
 AIR_QUALITY_VARS = (
     "pm2_5", "pm10", "carbon_monoxide", "nitrogen_dioxide",
     "sulphur_dioxide", "ozone",
@@ -364,6 +365,7 @@ def ingest_city(
 
 
 def main() -> None:
+    # cấu hình ngày nạp dữ liệu 
     parser = argparse.ArgumentParser(description="Nạp Open-Meteo hourly data cho 5 thành phố vào PostgreSQL.")
     parser.add_argument("--start-date", type=date.fromisoformat, default=date(2022, 10, 1))
     parser.add_argument("--end-date", type=date.fromisoformat, default=datetime.now(ZoneInfo(TIMEZONE)).date() - timedelta(days=1))
