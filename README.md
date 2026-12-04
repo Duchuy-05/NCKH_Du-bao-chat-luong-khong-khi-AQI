@@ -1,4 +1,4 @@
-# AirVision
+# AirVN
 
 AirVN là hệ thống dự báo chất lượng không khí (AQI) cho 5 thành phố lớn của Việt Nam: Hà Nội, Hải Phòng, Đà Nẵng, TP. Hồ Chí Minh và Cần Thơ.
 
