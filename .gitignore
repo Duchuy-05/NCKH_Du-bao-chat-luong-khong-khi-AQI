@@ -22,9 +22,9 @@ __pycache__/
 htmlcov/
 
 # Generated datasets and trained model artifacts
-/backend/data/
-/backend/models/*.joblib
-/backend/models/*.parquet
+/source/backend/data/
+/source/backend/models/*.joblib
+/source/backend/models/*.parquet
 
 # Local editor and operating system files
 .vscode/

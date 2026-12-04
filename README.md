@@ -55,7 +55,7 @@ ingest_open_meteo  ──► làm sạch ──► tính VN_AQI giờ/ngày ─�
                  train_all_cities (SVR daily/hourly)   API FastAPI
                               │                               │
                               ▼                               ▼
-                    backend/models/*.joblib        Frontend React (Nginx)
+              source/backend/models/*.joblib        Frontend React (Nginx)
 ```
 
 Một số điểm quan trọng trong luồng:
@@ -107,8 +107,6 @@ python -m app.training.SVR.train_all_cities --target daily
 - Mỗi lần huấn luyện thành công tạo một file `models/<city>-<target>-YYYYMMDD-<run-id>.joblib`. Bộ dự báo luôn dùng artifact mới nhất của thành phố.
 - Có thể gọi huấn luyện qua API: `POST /admin/train?target=all&city=danang` (yêu cầu header `X-Internal-Api-Key`).
 
-Chi tiết về ingestion, migration và pipeline SVR xem tại [backend/Guide-training-SVR.md](backend/Guide-training-SVR.md).
-
 ## Cấu trúc thư mục
 
 ```text
@@ -116,40 +114,40 @@ NCKH/
 ├── README.md
 ├── docker-compose.yml          # PostgreSQL, backend, frontend
 ├── .env.example                # Biến môi trường cho Docker Compose
-├── backend/
-│   ├── Dockerfile
-│   ├── requirements.txt
-│   ├── .env.example            # Biến môi trường cho chạy backend trực tiếp
-│   ├── alembic.ini
-│   ├── migrations/             # Alembic: schema, bảng AQI, khuyến cáo, lịch sử huấn luyện
-│   ├── models/                 # Artifact .joblib theo thành phố (tạo khi huấn luyện)
-│   ├── app/
-│   │   ├── main.py             # Khởi tạo FastAPI, route, tác vụ đồng bộ nền
-│   │   ├── core/               # Cấu hình, danh sách thành phố, kết nối DB
-│   │   ├── api/                # Router dự báo theo ngày
-│   │   ├── data/               # Ingestion Open-Meteo, tính AQI, làm sạch, loader PostgreSQL
-│   │   ├── features/           # Đặc trưng theo ngày, theo giờ, thời tiết, mùa
-│   │   ├── models/             # Lớp SVR và schema Pydantic
-│   │   ├── training/SVR/       # Huấn luyện daily/hourly và train_all_cities
-│   │   ├── services/           # Dự báo, AQI hiện tại, đồng bộ Open-Meteo, khuyến cáo
-│   │   └── evalution/          # Metric và kết quả đánh giá
-│   ├── script/                 # Script tiện ích và đối chiếu baseline
-│   └── tests/                  # Unit test backend
-└── frontend/
-    ├── Dockerfile              # Build Vite, phục vụ bằng Nginx
-    ├── nginx.conf
-    ├── .env.example            # VITE_API_BASE_URL
-    ├── package.json
-    ├── vite.config.ts
-    ├── src/
-    │   ├── pages/              # Trang chủ, bản đồ, dự báo AQI, khuyến cáo, giới thiệu
-    │   ├── components/         # Header, footer, bản đồ thành phố, modal...
-    │   ├── hooks/              # Lấy dữ liệu dự báo, AQI, khuyến cáo
-    │   ├── services/apiClient/ # Gọi API backend
-    │   ├── adapters/           # Chuyển đổi response API sang kiểu dữ liệu giao diện
-    │   ├── context/            # Ngôn ngữ, theme sáng/tối
-    │   └── utils/              # Hàm AQI, định dạng, ngày giờ
-    └── tests/                  # Test cho API client, adapter, kiểu dữ liệu
+├── docs/                       # Tài liệu bổ sung (kiến trúc, hướng dẫn, ghi chú thiết kế...)
+└── source/
+    ├── backend/
+    │   ├── Dockerfile
+    │   ├── requirements.txt
+    │   ├── .env.example            # Biến môi trường cho chạy backend trực tiếp
+    │   ├── alembic.ini
+    │   ├── migrations/             # Alembic: schema, bảng AQI, khuyến cáo, lịch sử huấn luyện
+    │   ├── models/                 # Artifact .joblib theo thành phố (tạo khi huấn luyện)
+    │   ├── app/
+    │   │   ├── main.py             # Khởi tạo FastAPI, route, tác vụ đồng bộ nền
+    │   │   ├── core/               # Cấu hình, danh sách thành phố, kết nối DB
+    │   │   ├── data/               # Ingestion Open-Meteo, tính AQI, làm sạch, loader PostgreSQL
+    │   │   ├── features/           # Đặc trưng theo ngày, theo giờ, thời tiết, mùa
+    │   │   ├── models/             # Lớp SVR và schema Pydantic
+    │   │   ├── training/SVR/       # Huấn luyện daily/hourly và train_all_cities
+    │   │   └── services/           # Dự báo, AQI hiện tại, đồng bộ Open-Meteo, khuyến cáo
+    │   ├── script/                 # Script tiện ích đối chiếu baseline
+    │   └── tests/                  # Unit test backend
+    └── frontend/
+        ├── Dockerfile              # Build Vite, phục vụ bằng Nginx
+        ├── nginx.conf
+        ├── .env.example            # VITE_API_BASE_URL
+        ├── package.json
+        ├── vite.config.ts
+        ├── src/
+        │   ├── pages/              # Trang chủ, bản đồ, dự báo AQI, khuyến cáo, giới thiệu
+        │   ├── components/         # Header, footer, bản đồ thành phố, modal...
+        │   ├── hooks/              # Lấy dữ liệu dự báo, AQI, khuyến cáo
+        │   ├── services/apiClient/ # Gọi API backend
+        │   ├── adapters/           # Chuyển đổi response API sang kiểu dữ liệu giao diện
+        │   ├── context/            # Ngôn ngữ, theme sáng/tối
+        │   └── utils/              # Hàm AQI, định dạng, scroll reveal
+        └── tests/                  # Test cho API client, adapter, kiểu dữ liệu
 ```
 
 ## Cài đặt và chạy bằng Docker Compose
@@ -181,7 +179,7 @@ docker compose exec backend python -m app.training.SVR.train_all_cities
 
 - Lệnh nạp dữ liệu mặc định lấy từ `2022-10-01` đến hôm qua, cho cả 5 thành phố. Có thể dùng `--start-date`, `--end-date`, `--city`.
 - Huấn luyện mất thời gian đáng kể vì phải chạy grid search cho 10 lượt.
-- Dữ liệu PostgreSQL nằm trong volume `pgdata`. Model nằm trong `backend/models/` (được mount vào container).
+- Dữ liệu PostgreSQL nằm trong volume `pgdata`. Model nằm trong `source/backend/models/` (được mount vào container).
 
 Dừng dịch vụ:
 
@@ -213,11 +211,11 @@ Phù hợp khi phát triển: sửa code và xem thay đổi ngay, không phải
 ### Backend
 
 ```powershell
-Copy-Item backend/.env.example backend/.env
-# Sửa DATABASE_URL trong backend/.env, ví dụ:
+Copy-Item source/backend/.env.example source/backend/.env
+# Sửa DATABASE_URL trong source/backend/.env, ví dụ:
 # postgresql+psycopg://airvision:<mật khẩu>@localhost:5432/airvision
 
-cd backend
+cd source/backend
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
@@ -238,13 +236,13 @@ Lưu ý:
 Mở một terminal khác:
 
 ```powershell
-Copy-Item frontend/.env.example frontend/.env
-cd frontend
+Copy-Item source/frontend/.env.example source/frontend/.env
+cd source/frontend
 npm ci
 npm run dev
 ```
 
-Frontend mặc định gọi `http://localhost:3000/api`. Muốn đổi, sửa `VITE_API_BASE_URL` trong `frontend/.env`. Các lệnh khác:
+Frontend mặc định gọi `http://localhost:3000/api`. Muốn đổi, sửa `VITE_API_BASE_URL` trong `source/frontend/.env`. Các lệnh khác:
 
 ```powershell
 npm run build      # build ra thư mục dist/
@@ -256,10 +254,10 @@ npm run lint       # kiểm tra kiểu TypeScript (tsc --noEmit)
 
 ```powershell
 # Backend (cần cài pytest trước: python -m pip install pytest)
-cd backend
+cd source/backend
 python -m pytest tests
 
-# Frontend: các file test nằm trong frontend/tests nhưng package.json chưa có script test
+# Frontend: các file test nằm trong source/frontend/tests nhưng package.json chưa có script test
 ```
 
 ## API chính
@@ -292,7 +290,7 @@ Invoke-RestMethod -Method Post -Uri "http://localhost:3000/admin/train?target=al
 - **Dự báo daily chỉ dùng một phần lịch sử.** Cửa sổ huấn luyện bị giới hạn theo mùa và theo ngày-tháng, nên với một số thành phố hoặc mùa có ít mẫu thì mô hình có thể không huấn luyện được.
 - **Không có tài khoản, đăng nhập hay lưu lịch sử dự báo.** Chỉ có một khóa nội bộ đơn giản cho endpoint huấn luyện.
 - **Bảo mật cấu hình mặc định.** `.env.example` dùng mật khẩu và khóa mẫu; phải đổi trước khi triển khai.
-- **Frontend chưa có script test.** Các file trong `frontend/tests` chưa được chạy tự động qua `npm`.
+- **Frontend chưa có script test.** Các file trong `source/frontend/tests` chưa được chạy tự động qua `npm`.
 - **Chưa có đánh giá độ chính xác công khai.** Metric MAE/RMSE được lưu trong từng artifact nhưng chưa tổng hợp thành báo cáo.
 - **Dự báo hourly chỉ 24 giờ, daily chỉ 7 ngày.** Chưa có dự báo dài hơn hoặc khoảng tin cậy.
 
