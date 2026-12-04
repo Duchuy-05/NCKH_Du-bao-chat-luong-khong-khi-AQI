@@ -29,6 +29,7 @@ htmlcov/
 # Local editor and operating system files
 .vscode/
 .idea/
+.gemini/
 .DS_Store
 Thumbs.db
 
