@@ -38,9 +38,15 @@ Giao diện có ba trang chính, chuyển đổi qua thanh điều hướng phí
 
 **1. Trang chủ.** Banner lớn "Chất lượng không khí các thành phố lớn ở Việt Nam" kèm thẻ tóm tắt thành phố nổi bật, hiển thị AQI hiện tại, mức chất lượng (ví dụ "Tốt") và dự báo ngày mai. Phía dưới là lưới thẻ 5 thành phố, mỗi thẻ có AQI hiện tại, thời điểm cập nhật và AQI dự báo ngày mai. Nút "Tải lại dữ liệu" làm mới toàn bộ số liệu. Hai khối lối tắt dẫn tới "Dự báo chi tiết" (SVR 7 ngày và 24 giờ) và "Khuyến cáo sức khỏe".
 
+![Trang chủ](source/frontend/src/assets/home.png)
+
 **2. Bản đồ dự báo.** Bản đồ Việt Nam với các điểm thành phố được tô màu và ghi số theo VN_AQI hiện tại, kèm nhãn quần đảo Hoàng Sa và Trường Sa. Bên phải là danh sách AQI hiện tại và AQI ngày mai của từng thành phố; thành phố đang chọn được làm nổi bật. Có chú thích rõ các điểm trên bản đồ là tọa độ đại diện dùng để lấy dữ liệu Open-Meteo, không phải vị trí trạm quan trắc.
 
+![Bản đồ dự báo](source/frontend/src/assets/forescast_map.png)
+
 **3. Dự báo AQI.** Chọn thành phố ở góc phải trên. Hàng thẻ hiển thị dự báo AQI cho 7 ngày kế tiếp, mỗi thẻ có giá trị và nhãn mức độ (Tốt, Trung bình, Kém...). Bên dưới là biểu đồ đường "Diễn biến AQI dự báo 7 ngày" từ mô hình SVR. Trang này có ghi chú rằng đây là giá trị dự báo cho tọa độ đại diện của thành phố, không phải phép đo trực tiếp.
+
+![Dự báo AQI](source/frontend/src/assets/aqi_forecast.png)
 
 ## Kiến trúc và luồng dữ liệu
 
